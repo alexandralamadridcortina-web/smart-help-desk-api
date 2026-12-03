@@ -7,6 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.Map;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.validation.FieldError;
+import java.util.LinkedHashMap;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictException.class)
@@ -41,5 +44,25 @@ public class GlobalExceptionHandler {
                         "error", "Bad Request",
                         "message", exception.getMessage()
                 ));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> handleValidationException(
+            MethodArgumentNotValidException exception
+    ) {
+        Map<String, String> fieldErrors = new LinkedHashMap<>();
+        for (FieldError error : exception.getBindingResult().getFieldErrors()) {
+            fieldErrors.putIfAbsent(
+                    error.getField(),
+                    error.getDefaultMessage()
+            );
+        }
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("error", "Bad Request");
+        response.put("message", "Validation failed");
+        response.put("fields", fieldErrors);
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(response);
     }
 }

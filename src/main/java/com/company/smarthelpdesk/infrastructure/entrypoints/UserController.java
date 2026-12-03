@@ -2,6 +2,8 @@ package com.company.smarthelpdesk.infrastructure.entrypoints;
 import com.company.smarthelpdesk.application.command.user.CreateUserCommand;
 import com.company.smarthelpdesk.application.command.user.CreateUserResult;
 import com.company.smarthelpdesk.application.usecase.CreateUserUseCase;
+import com.company.smarthelpdesk.infrastructure.entrypoints.rest.user.CreateUserRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,9 +16,14 @@ public class UserController {
     }
     @PostMapping
     public ResponseEntity<CreateUserResult> createUser(
-            @RequestBody CreateUserCommand command
+            @Valid @RequestBody CreateUserRequest request
     ) {
-        CreateUserResult result = createUserUseCase.execute(command);
+        CreateUserCommand command = new CreateUserCommand(
+                request.fullName(),
+                request.email()
+        );
+        CreateUserResult result =
+                createUserUseCase.execute(command);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(result);

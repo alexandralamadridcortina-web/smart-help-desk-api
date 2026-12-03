@@ -14,6 +14,8 @@ import com.company.smarthelpdesk.application.usecase.ChangeTicketPriorityUseCase
 import com.company.smarthelpdesk.domain.model.ticket.TicketPriority;
 import com.company.smarthelpdesk.infrastructure.entrypoints.rest.ticket.TicketDetailResponse;
 import com.company.smarthelpdesk.infrastructure.entrypoints.rest.ticket.mapper.TicketRestMapper;
+import jakarta.validation.Valid;
+import com.company.smarthelpdesk.infrastructure.entrypoints.rest.ticket.CreateTicketRequest;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -39,8 +41,15 @@ public class TicketController {
 
     @PostMapping
     public ResponseEntity<CreateTicketResult> createTicket(
-            @RequestBody CreateTicketCommand command
+            @Valid @RequestBody CreateTicketRequest request
     ) {
+        CreateTicketCommand command = new CreateTicketCommand(
+                request.userId(),
+                request.categoryId(),
+                request.subject(),
+                request.description(),
+                request.priority()
+        );
         CreateTicketResult result =
                 createTicketUseCase.execute(command);
         return ResponseEntity

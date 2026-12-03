@@ -1151,4 +1151,336 @@ Componentes implementados
    Conclusión
    Durante el Día 9 se implementó y validó la separación de las respuestas REST respecto al modelo de dominio para tickets y usuarios.
    Las pruebas finalizaron correctamente y se documentaron tanto los cambios realizados como los aspectos pendientes.
- ```
+
+## Resultado del Día 10 — Validación de entrada y reglas de negocio
+Objetivo
+Implementar validaciones de entrada utilizando Jakarta Bean Validation, evitando que datos incorrectos lleguen a los casos de uso y manteniendo la protección de las reglas de negocio dentro del dominio.
+Componentes desarrollados
+1. Validación de usuarios
+
+CreateUserRequest.java: restricciones de nombre y correo.
+
+UserController.java: integración de @Valid.
+
+UserControllerValidationTest.java: pruebas automatizadas de solicitudes incorrectas.
+2. Validación de tickets
+
+CreateTicketRequest.java: validación de identificadores, asunto, descripción y prioridad.
+
+TicketController.java: integración de @Valid.
+
+TicketControllerValidationTest.java: pruebas automatizadas de campos inválidos.
+3. Manejo de errores
+
+GlobalExceptionHandler.java: manejo de MethodArgumentNotValidException.
+
+Respuestas HTTP 400 con mensajes de validación y detalle de campos incorrectos.
+
+Conservación de los manejadores existentes de errores 400, 404 y 409.
+4. Validación de comentarios
+
+Comment.java: protección de las reglas de contenido dentro del dominio.
+
+CreateCommentRequest.java: restricciones @NotBlank y @Size(max = 2000).
+
+CommentTest.java: pruebas unitarias del dominio.
+
+CreateCommentRequestTest.java: pruebas de Jakarta Bean Validation.
+Funcionalidades implementadas
+Rechazo de nombres vacíos y demasiado cortos.
+
+Rechazo de correos vacíos o con formato inválido.
+
+Rechazo de tickets con campos obligatorios ausentes.
+
+Validación de longitud del asunto y descripción.
+
+Protección contra comentarios vacíos, nulos o superiores a 2000 caracteres.
+
+Conservación de la creación de usuarios y tickets con datos válidos.
+Matriz de ubicación de validaciones
+Regla
+Ubicación
+Tipo
+Nombre obligatorio y longitud
+
+CreateUserRequest
+
+Entrada HTTP
+
+Correo obligatorio y formato
+
+CreateUserRequest
+
+Entrada HTTP
+
+Identificadores obligatorios
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Asunto obligatorio y longitud
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Descripción obligatoria y longitud
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Prioridad obligatoria
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Comentario obligatorio y máximo de caracteres
+
+CreateCommentRequest
+
+Entrada HTTP
+
+Comentario no vacío y máximo de 2000 caracteres
+
+Comment
+
+Dominio
+
+Existencia de usuario y categoría
+
+CreateTicketService
+
+Aplicación
+
+Transiciones válidas del ticket
+
+Ticket
+
+Dominio
+Pruebas realizadas
+Postman
+
+Solicitudes inválidas de usuarios: 400 Bad Request.
+
+Solicitud válida de usuario: 201 Created.
+
+Tickets con campos obligatorios vacíos: 400 Bad Request.
+
+Ticket con asunto demasiado corto: 400 Bad Request.
+
+Creación válida de ticket: 201 Created.
+JUnit y MockMvc
+
+Pruebas de validación de usuarios.
+
+Pruebas de validación de tickets.
+
+Pruebas de comentarios en el dominio.
+
+Pruebas de restricciones del DTO de comentarios.
+
+Verificación de que las solicitudes inválidas no ejecutan los casos de uso.
+Comandos ejecutados
+.\gradlew.bat compileJava
+
+.\gradlew.bat test --tests "*UserControllerValidationTest"
+
+.\gradlew.bat test --tests "*TicketControllerValidationTest"
+
+.\gradlew.bat test --tests "*CommentTest"
+
+.\gradlew.bat test --tests "*CreateCommentRequestTest"
+
+.\gradlew.bat clean test
+Resultado del Día 10
+BUILD SUCCESSFUL
+
+La compilación y la ejecución completa de las pruebas automatizadas finalizaron satisfactoriamente.
+Principios de arquitectura aplicados
+SRP: cada componente mantiene una responsabilidad específica.
+DIP: los casos de uso continúan dependiendo de abstracciones y no de las implementaciones HTTP o de persistencia.
+Defensa en profundidad: las validaciones HTTP rechazan solicitudes incorrectas, mientras que el dominio protege sus propias reglas.
+Pendientes de verificación
+Probar identificadores UUID con formato incorrecto.
+
+Añadir una prueba que compruebe simultáneamente varios errores de validación.
+
+Revisar la consistencia de los límites de longitud con todas las reglas del dominio.
+
+Incorporar los comentarios al flujo completo cuando corresponda en el reto.
+Conclusión
+Durante el Día 10 se fortaleció la API mediante validaciones declarativas de entrada, manejo de errores comprensible y reglas protegidas en el dominio.
+
+Se implementaron pruebas manuales y automatizadas, conservando la separación de responsabilidades de la arquitectura hexagonal.
+
+
+RESULTADO DEL DÍA 10 — Validación de entrada y reglas de negocio
+Objetivo
+Implementar validaciones de entrada utilizando Jakarta Bean Validation, evitando que datos incorrectos lleguen a los casos de uso y manteniendo la protección de las reglas de negocio dentro del dominio.
+Componentes desarrollados
+1. Validación de usuarios
+
+CreateUserRequest.java: restricciones de nombre y correo.
+
+UserController.java: integración de @Valid.
+
+UserControllerValidationTest.java: pruebas automatizadas de solicitudes incorrectas.
+2. Validación de tickets
+
+CreateTicketRequest.java: validación de identificadores, asunto, descripción y prioridad.
+
+TicketController.java: integración de @Valid.
+
+TicketControllerValidationTest.java: pruebas automatizadas de campos inválidos.
+3. Manejo de errores
+
+GlobalExceptionHandler.java: manejo de MethodArgumentNotValidException.
+
+Respuestas HTTP 400 con mensajes de validación y detalle de campos incorrectos.
+
+Conservación de los manejadores existentes de errores 400, 404 y 409.
+4. Validación de comentarios
+
+Comment.java: protección de las reglas de contenido dentro del dominio.
+
+CreateCommentRequest.java: restricciones @NotBlank y @Size(max = 2000).
+
+CommentTest.java: pruebas unitarias del dominio.
+
+CreateCommentRequestTest.java: pruebas de Jakarta Bean Validation.
+Funcionalidades implementadas
+Rechazo de nombres vacíos y demasiado cortos.
+
+Rechazo de correos vacíos o con formato inválido.
+
+Rechazo de tickets con campos obligatorios ausentes.
+
+Validación de longitud del asunto y descripción.
+
+Protección contra comentarios vacíos, nulos o superiores a 2000 caracteres.
+
+Conservación de la creación de usuarios y tickets con datos válidos.
+Matriz de ubicación de validaciones
+Regla
+Ubicación
+Tipo
+Nombre obligatorio y longitud
+
+CreateUserRequest
+
+Entrada HTTP
+
+Correo obligatorio y formato
+
+CreateUserRequest
+
+Entrada HTTP
+
+Identificadores obligatorios
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Asunto obligatorio y longitud
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Descripción obligatoria y longitud
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Prioridad obligatoria
+
+CreateTicketRequest
+
+Entrada HTTP
+
+Comentario obligatorio y máximo de caracteres
+
+CreateCommentRequest
+
+Entrada HTTP
+
+Comentario no vacío y máximo de 2000 caracteres
+
+Comment
+
+Dominio
+
+Existencia de usuario y categoría
+
+CreateTicketService
+
+Aplicación
+
+Transiciones válidas del ticket
+
+Ticket
+
+Dominio
+Pruebas realizadas
+Postman
+
+Solicitudes inválidas de usuarios: 400 Bad Request.
+
+Solicitud válida de usuario: 201 Created.
+
+Tickets con campos obligatorios vacíos: 400 Bad Request.
+
+Ticket con asunto demasiado corto: 400 Bad Request.
+
+Creación válida de ticket: 201 Created.
+JUnit y MockMvc
+
+Pruebas de validación de usuarios.
+
+Pruebas de validación de tickets.
+
+Pruebas de comentarios en el dominio.
+
+Pruebas de restricciones del DTO de comentarios.
+
+Verificación de que las solicitudes inválidas no ejecutan los casos de uso.
+Comandos ejecutados
+.\gradlew.bat compileJava
+
+.\gradlew.bat test --tests "*UserControllerValidationTest"
+
+.\gradlew.bat test --tests "*TicketControllerValidationTest"
+
+.\gradlew.bat test --tests "*CommentTest"
+
+.\gradlew.bat test --tests "*CreateCommentRequestTest"
+
+.\gradlew.bat clean test
+Resultado del Día 10
+BUILD SUCCESSFUL
+
+La compilación y la ejecución completa de las pruebas automatizadas finalizaron satisfactoriamente.
+Principios de arquitectura aplicados
+SRP: cada componente mantiene una responsabilidad específica.
+DIP: los casos de uso continúan dependiendo de abstracciones y no de las implementaciones HTTP o de persistencia.
+Defensa en profundidad: las validaciones HTTP rechazan solicitudes incorrectas, mientras que el dominio protege sus propias reglas.
+Pendientes de verificación
+Probar identificadores UUID con formato incorrecto.
+
+Añadir una prueba que compruebe simultáneamente varios errores de validación.
+
+Revisar la consistencia de los límites de longitud con todas las reglas del dominio.
+
+Incorporar los comentarios al flujo completo cuando corresponda en el reto.
+Conclusión
+Durante el Día 10 se fortaleció la API mediante validaciones declarativas de entrada, manejo de errores comprensible y reglas protegidas en el dominio.
+
+Se implementaron pruebas manuales y automatizadas, conservando la separación de responsabilidades de la arquitectura hexagonal.
+
+```
