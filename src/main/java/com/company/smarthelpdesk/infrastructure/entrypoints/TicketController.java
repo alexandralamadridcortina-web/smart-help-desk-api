@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 import com.company.smarthelpdesk.application.usecase.ChangeTicketPriorityUseCase;
 import com.company.smarthelpdesk.domain.model.ticket.TicketPriority;
+import com.company.smarthelpdesk.infrastructure.entrypoints.rest.ticket.TicketDetailResponse;
+import com.company.smarthelpdesk.infrastructure.entrypoints.rest.ticket.mapper.TicketRestMapper;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -47,11 +49,12 @@ public class TicketController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TicketResponse> getTicketById(
+    public ResponseEntity<TicketDetailResponse> getTicketById(
             @PathVariable UUID id
     ) {
         Ticket ticket = getTicketByIdUseCase.execute(id);
-        TicketResponse response = TicketResponse.from(ticket);
+        TicketDetailResponse response =
+                TicketRestMapper.toDetail(ticket);
         return ResponseEntity.ok(response);
     }
 

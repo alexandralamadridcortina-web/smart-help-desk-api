@@ -1107,4 +1107,48 @@ Persistencia de cambios comprobada en H2.
 Arquitectura hexagonal conservada.
 Día 8 completado exitosamente.
 
+## Resultado del Día 9 — DTO, Mappers y Contratos REST
+Objetivo
+Separar las entidades del dominio de las respuestas HTTP de Smart Help Desk, utilizando DTO y mappers para mantener contratos REST claros, estables y fáciles de mantener.
+Componentes implementados
+1. DTO de tickets
+   TicketSummaryResponse.java: representa información resumida.
+   TicketDetailResponse.java: representa información detallada.
+2. Mapper de tickets
+   TicketRestMapper.java: transforma objetos Ticket en DTO mediante los métodos toSummary() y toDetail().
+3. DTO de usuarios
+   UserSummaryResponse.java: devuelve identificador, nombre y correo.
+   UserDetailResponse.java: incluye adicionalmente roles y estado del usuario.
+4. Mapper de usuarios
+   UserRestMapper.java: transforma entidades User en representaciones REST resumidas y detalladas.
+5. Integración REST
+   Se actualizó TicketController.java para utilizar TicketDetailResponse en la consulta:
+   GET /api/tickets/{id}
+   Se conservaron los endpoints existentes para crear, cerrar y cambiar la prioridad de los tickets.
+   Pruebas realizadas
+   Pruebas unitarias de TicketRestMapper.
+   Pruebas unitarias de UserRestMapper.
+   Verificación de usuarios activos e inactivos.
+   Verificación de conversión de roles.
+   Comprobación del rechazo de entradas nulas.
+   Ejecución de la batería completa de pruebas mediante Gradle.
+   Validación en Postman del endpoint de consulta de tickets con respuesta 200 OK.
+   Resultado: BUILD SUCCESSFUL.
+   Documentación arquitectónica
+   Se creó docs/adr/002-rest-api-contracts.md, que describe los DTO, las reglas de transformación, la política de valores nulos y los aspectos pendientes de compatibilidad y versionamiento.
+   Principios aplicados
+   SRP: los mappers tienen una responsabilidad específica: transformar información.
+   DIP: los casos de uso continúan dependiendo de interfaces de repositorio y no de adaptadores concretos.
+   Encapsulamiento: los contratos externos no requieren exponer directamente las entidades del dominio.
+   Aprendizajes
+   Se comprendió la diferencia entre una entidad de dominio y un DTO, la utilidad de los mappers, la importancia de las pruebas unitarias y la necesidad de mantener contratos REST estables.
+   Pendientes
+   Implementar endpoints que utilicen los DTO resumidos.
+   Integrar los DTO de usuario en consultas REST.
+   Definir autorización para consultar roles.
+   Formalizar el versionamiento de la API.
+   Ampliar las pruebas de compatibilidad JSON.
+   Conclusión
+   Durante el Día 9 se implementó y validó la separación de las respuestas REST respecto al modelo de dominio para tickets y usuarios.
+   Las pruebas finalizaron correctamente y se documentaron tanto los cambios realizados como los aspectos pendientes.
  ```
